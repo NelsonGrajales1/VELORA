@@ -1,0 +1,21 @@
+# Parámetros de simulación. Las dimensiones físicas se leen de ../../robot.yaml.
+robot:
+  max_linear_vel: 0.35
+  max_angular_vel: 1.50
+  max_linear_accel: 1.00
+  max_angular_accel: 4.00
+
+lidar:
+  n_rays: 720
+  sectors: 72
+  max_range: 3.00
+  offset_x: 0.00
+  offset_y: 0.00
+  beam_offset_deg: 0.0
+  noise_std: 0.005
+  noise_per_meter: 0.01
+  dropout_prob: 0.02
+  resolution: 0.0005
+
+control:
+  action_delay_max: 2

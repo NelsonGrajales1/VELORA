@@ -1,0 +1,13 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+# En Windows, instalar PyBullet mediante conda-forge y usar ese Python.
+pybullet==3.2.7; sys_platform != "win32"
+torch==2.15.0+cpu
+gymnasium==1.4.0
+stable-baselines3==2.9.2
+numpy==2.5.4
+PyYAML==6.0.3
+matplotlib==3.11.2
+pandas==3.1.1
+tensorboard==2.21.0
+onnx==1.23.2
+onnxruntime==1.32.0

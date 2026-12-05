@@ -1,0 +1,6 @@
+venv/
+.venv/
+.venv-ros/
+__pycache__/
+*.py[cod]
+.pip-tmp/

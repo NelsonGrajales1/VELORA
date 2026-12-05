@@ -1,0 +1,2 @@
+pybullet build time: Nov  5 2026 08:41:50
+[INFO] [1796103118.518467248] [velora_pybullet]: VELORA_RESULT {"reason": "missing_command", "level": 4, "seed": 10000, "steps": 0, "success": false, "collision": false, "timeout": false}

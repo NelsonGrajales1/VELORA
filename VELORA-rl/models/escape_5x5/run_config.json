@@ -1,0 +1,191 @@
+{
+  "robot": {
+    "robot": {
+      "max_linear_vel": 0.35,
+      "max_angular_vel": 1.5,
+      "max_linear_accel": 1.0,
+      "max_angular_accel": 4.0,
+      "length": 0.14,
+      "width": 0.06,
+      "clearance": 0.01,
+      "body_height": 0.0385,
+      "wheel_radius": 0.013,
+      "wheel_width": 0.01,
+      "wheelbase": 0.09,
+      "outer_length": 0.14,
+      "outer_width": 0.06999999999999999
+    },
+    "lidar": {
+      "n_rays": 720,
+      "sectors": 72,
+      "max_range": 3.0,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "beam_offset_deg": 0.0,
+      "noise_std": 0.005,
+      "noise_per_meter": 0.01,
+      "dropout_prob": 0.02,
+      "resolution": 0.0005,
+      "height": 0.05,
+      "min_range": 0.15
+    },
+    "control": {
+      "action_delay_max": 2,
+      "dt": 0.18181818181818182
+    }
+  },
+  "environment": {
+    "maze": {
+      "cell_size": 0.64,
+      "wall_thickness": 0.04,
+      "wall_height": 0.3,
+      "loop_prob": 0.1,
+      "goal_tolerance": 0.15
+    },
+    "lidar_env": {
+      "invalid_as_max": true,
+      "stack_frames": 4,
+      "noise_std_range": [
+        0.004,
+        0.025
+      ],
+      "dropout_range": [
+        0.0,
+        0.04
+      ],
+      "offset_noise": 0.01
+    },
+    "episode": {
+      "max_steps": 1000,
+      "start_yaw_noise": 0.08,
+      "speed_factor_range": [
+        0.9,
+        1.1
+      ],
+      "odom_drift_range": [
+        0.0,
+        0.02
+      ]
+    },
+    "reward": {
+      "goal": 100.0,
+      "collision": -50.0,
+      "timeout": -20.0,
+      "progress_scale": 10.0,
+      "new_cell_bonus": 0.05,
+      "wall_threshold": 0.35,
+      "wall_penalty": 0.1,
+      "time_penalty": 0.05,
+      "spin_penalty": 0.02
+    },
+    "curriculum": {
+      "levels": {
+        "1": {
+          "kind": "corridor",
+          "length": 4,
+          "turn_after": 0
+        },
+        "2": {
+          "kind": "corridor",
+          "length": 3,
+          "turn_after": 2
+        },
+        "3": {
+          "kind": "path",
+          "rows": 3,
+          "cols": 3,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "4": {
+          "kind": "maze",
+          "rows": 5,
+          "cols": 5,
+          "loop_prob": 0.1,
+          "route_progress": true
+        },
+        "5": {
+          "kind": "maze",
+          "rows": 8,
+          "cols": 8,
+          "loop_prob": 0.15,
+          "route_progress": true
+        }
+      }
+    },
+    "seeds": {
+      "train": [
+        0,
+        9999
+      ],
+      "val": [
+        10000,
+        10099
+      ],
+      "test": [
+        20000,
+        20199
+      ]
+    }
+  },
+  "ppo": {
+    "policy": "MlpPolicy",
+    "net_arch": [
+      128,
+      128
+    ],
+    "n_envs": 4,
+    "n_steps": 1024,
+    "batch_size": 256,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "learning_rate": 0.0003,
+    "level1_initial_forward": 0.45,
+    "level1_log_std": -1.5,
+    "total_timesteps": 300000,
+    "checkpoint_freq": 25000,
+    "eval_freq": 20000,
+    "eval_episodes": 20,
+    "target_success": 0.9,
+    "patience": 2,
+    "seed": 42
+  },
+  "options": {
+    "level": 4,
+    "curriculum": false,
+    "maze_size": null,
+    "dead_end_start_prob": 0.3,
+    "timesteps": 40960,
+    "n_envs": 4,
+    "seed": null,
+    "run_name": "escape_5x5",
+    "no_randomize": false,
+    "resume_model": "models/redesign_staged_4x4/best_model.zip",
+    "resume_vecnorm": "models/redesign_staged_4x4/best_vecnormalize.pkl",
+    "device": "cpu",
+    "front_clearance_penalty": 0.0
+  }
+}

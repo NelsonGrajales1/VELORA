@@ -1,0 +1,3 @@
+policy,episodes,success_rate,collision_rate,timeout_rate,avg_steps,avg_sim_seconds,avg_reward,avg_final_distance
+ppo,30,1.0,0.0,0.0,67.43333333333334,12.26060606060606,111.08989568733223,0.132841653979071
+wall_follower,30,1.0,0.0,0.0,65.3,11.872727272727273,112.02722276978845,0.13298192419062654

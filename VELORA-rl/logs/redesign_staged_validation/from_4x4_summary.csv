@@ -1,0 +1,2 @@
+model,episodes,success_rate,collision_rate,timeout_rate,avg_steps,avg_sim_seconds,avg_reward,avg_final_distance,avg_total_abs_rotation,avg_max_abs_rotation,avg_abs_speed
+models\redesign_staged_4x4\best_model.zip,100,0.4000,0.5200,0.0800,337.9500,61.4455,47.1042,1.2089,14.6943,0.1669,0.1499

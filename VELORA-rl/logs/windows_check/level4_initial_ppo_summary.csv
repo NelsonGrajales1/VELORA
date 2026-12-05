@@ -1,0 +1,2 @@
+model,episodes,success_rate,collision_rate,timeout_rate,avg_steps,avg_sim_seconds,avg_reward,avg_final_distance,avg_total_abs_rotation,avg_max_abs_rotation,avg_abs_speed
+models\windows_curriculum\best_model.zip,30,0.0333,0.9667,0.0000,122.7667,22.3212,-22.6973,1.8483,3.7290,0.0863,0.1525

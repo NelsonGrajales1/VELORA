@@ -1,0 +1,5 @@
+"maze","split","episodes","goals","collisions","timeouts","max_steps"
+"5x5","validation","100","100","0","0","1000"
+"5x5","test","100","100","0","0","1000"
+"8x8","validation","100","89","0","11","1000"
+"8x8","test","100","92","0","8","1000"

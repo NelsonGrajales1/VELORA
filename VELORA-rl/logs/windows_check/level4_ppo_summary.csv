@@ -1,0 +1,2 @@
+model,episodes,success_rate,collision_rate,timeout_rate,avg_steps,avg_sim_seconds,avg_reward,avg_final_distance,avg_total_abs_rotation,avg_max_abs_rotation,avg_abs_speed
+models\windows_medium\best_model.zip,30,0.0667,0.9333,0.0000,212.5000,38.6364,-12.7606,1.5871,8.1609,0.1300,0.1506

@@ -1,0 +1,21 @@
+# Hiperparametros PPO (documento 01, seccion 7)
+policy: MlpPolicy
+net_arch: [128, 128]
+n_envs: 4
+n_steps: 1024
+batch_size: 256
+n_epochs: 10
+gamma: 0.99
+gae_lambda: 0.95
+clip_range: 0.2
+ent_coef: 0.01
+learning_rate: 0.0003
+level1_initial_forward: 0.45  # acción lineal normalizada inicial
+level1_log_std: -1.5          # exploración inicial en el pasillo recto
+total_timesteps: 300000
+checkpoint_freq: 25000
+eval_freq: 20000
+eval_episodes: 20
+target_success: 0.90
+patience: 2
+seed: 42

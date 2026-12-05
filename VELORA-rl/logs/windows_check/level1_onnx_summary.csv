@@ -1,0 +1,2 @@
+model,episodes,success_rate,collision_rate,timeout_rate,avg_steps,avg_sim_seconds,avg_reward,avg_final_distance,avg_total_abs_rotation,avg_max_abs_rotation,avg_abs_speed
+models\windows_curriculum\level1\policy.onnx,30,1.0000,0.0000,0.0000,59.2667,10.7758,114.0072,0.1357,0.2309,0.0186,0.1664

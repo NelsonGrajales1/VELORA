@@ -1,0 +1,2 @@
+episode,episode_seed,level,success,collision,truncated,failure,steps,sim_seconds,total_reward,final_distance,total_abs_rotation,max_abs_rotation,mean_abs_speed
+0,10058,5,1,0,0,,741,134.72727272727272,319.02287843029944,0.12825894287822448,55.860366776894004,0.27946910082202453,0.2399656589791686

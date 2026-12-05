@@ -1,0 +1,163 @@
+# Especificacion de diseno del robot VELORA.
+# El simulador lee estas dimensiones al iniciar.
+robot:
+  name: maze_robot
+
+  design:
+    type: autonomous_maze_robot
+    manufacturing: 3d_printing
+    target_weight_g:
+      min: 700
+      max: 1000
+
+  chassis:
+    shape: rounded_rectangle
+    material: PETG
+    dimensions_mm:
+      length: 140
+      width: 60
+    platforms: 2
+    lower_platform_thickness_mm: 3
+    upper_platform_thickness_mm: 3
+    platform_separation_mm:
+      min: 30
+      max: 35
+    ground_clearance_mm:
+      min: 10
+      max: 10
+
+  locomotion:
+    type: differential_skid_steering
+    motors: 2
+    wheels: 4
+    caster_wheels: 0
+
+    wheels_configuration:
+      arrangement: two_per_side
+      left_side: 2
+      right_side: 2
+      integration: partially_integrated
+      lateral_protrusion_mm: 5
+      wheelbase_mm: 90  # Separación longitudinal entre ejes.
+      diameter_mm: 26
+      width_mm: 10
+      material: rubber
+
+    transmission:
+      type: spur_gears
+      configuration: one_motor_drives_two_wheels_per_side
+      motor_pinions: 2
+      wheel_gears: 4
+      intermediate_shafts: false
+
+      preliminary_gear_dimensions:
+        module: 0.5
+        pressure_angle_deg: 20
+        motor_pinion:
+          teeth: 20
+          pitch_diameter_mm: 10
+        wheel_gear:
+          teeth: 60
+          pitch_diameter_mm: 30
+        gear_ratio: 3.0
+        center_distance_mm: 20
+
+      requirements:
+        - both_wheels_per_side_rotate_in_same_direction
+        - motor_pinion_meshes_with_both_wheel_gears
+        - parallel_axles
+        - gears_protected_inside_chassis
+
+      validation_required:
+        - verify_gear_geometry
+        - verify_motor_clearance
+        - verify_wheel_clearance
+        - verify_printing_tolerances
+
+    motor_mounting:
+      position: between_wheels_on_each_side
+      orientation: motor_axis_parallel_to_wheel_axles
+      motor_model: pending_selection
+
+  structure:
+    lower_platform:
+      components:
+        - motors
+        - transmission
+        - wheels
+        - battery
+        - esp32
+        - motor_driver
+        - voltage_regulators
+
+    upper_platform:
+      components:
+        - raspberry_pi_4
+
+    lidar_mount:
+      position: center
+      support_type: raised_mount
+      support_height_mm: 15
+      model: RPLIDAR_A1M8
+      manufacturer: SLAMTEC
+      dimensions_mm:
+        width: 70.3
+        length: 96.8
+        height: 55
+      weight_g: 170
+      scan_rate_hz: 5.5
+      scan_rate_range_hz: [1, 10]
+      range_m:
+        min: 0.15
+        max: 12.0
+      sample_rate_hz: 8000
+      samples_per_rev: 1450
+      supply_voltage_v: 5.0
+      current_ma: 500
+      uart_baud: 115200
+      uart_logic_voltage_v: 3.3
+      scan_plane_height_mm: 50  # Altura aproximada sobre el piso.
+      rotation_visibility: 360
+
+  control:
+    frequency_hz: 5.5
+    period_s: 0.181818
+
+  electronics:
+    controller:
+      model: ESP32
+      location: lower_platform
+
+    computer:
+      model: Raspberry_Pi_4
+      location: upper_platform
+
+    motor_driver:
+      location: lower_platform
+      model: pending_selection
+
+    battery:
+      location: lower_platform
+      model: pending_selection
+
+    voltage_regulators:
+      location: lower_platform
+      model: pending_selection
+
+  mechanical_materials:
+    chassis: PETG
+    gears: POM_or_nylon_preferred
+    prototype_gears: 3d_printed
+    axles: steel
+    axle_supports: bearings_or_bushings
+
+  pending_validation:
+    - validate_lidar_support_height
+    - confirm_motor_dimensions_and_torque
+    - confirm_battery_dimensions
+    - validate_gear_train_geometry
+    - validate_wheelbase
+    - validate_total_robot_width_and_length
+    - validate_center_of_gravity
+    - validate_ground_clearance
+    - complete_cad_model

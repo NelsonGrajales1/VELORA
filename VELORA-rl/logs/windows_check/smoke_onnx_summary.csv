@@ -1,0 +1,2 @@
+model,episodes,success_rate,collision_rate,timeout_rate,avg_steps,avg_reward,avg_final_distance,avg_total_abs_rotation,avg_max_abs_rotation,avg_abs_speed
+models\windows_smoke\policy.onnx,5,0.0000,0.0000,1.0000,80.0000,-24.8364,1.8751,0.0686,0.0013,0.0031

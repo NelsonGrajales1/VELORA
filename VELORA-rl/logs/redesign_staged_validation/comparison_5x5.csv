@@ -1,0 +1,5 @@
+"stage","model","episodes","goals","collisions","corner_collisions","dead_end_collisions","wall_collisions","timeouts"
+"baseline","models\redesign_5x5_continuation\best_model.zip","100","32","59","25","20","14","9"
+"from_3x3","models\redesign_staged_3x3\best_model.zip","100","38","51","8","26","17","11"
+"from_4x4","models\redesign_staged_4x4\best_model.zip","100","40","52","10","27","15","8"
+"from_5x5","models\redesign_staged_5x5\best_model.zip","100","35","55","12","29","14","10"

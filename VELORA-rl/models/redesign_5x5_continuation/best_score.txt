@@ -1,0 +1,1 @@
+success=0.250 collision=0.700 timesteps=180000 level=4

@@ -1,0 +1,2 @@
+model,episodes,success_rate,collision_rate,timeout_rate,avg_steps,avg_sim_seconds,avg_reward,avg_final_distance,avg_total_abs_rotation,avg_max_abs_rotation,avg_abs_speed
+models\redesign_5x5_continuation\best_model.zip,100,0.3200,0.5900,0.0900,338.6000,61.5636,34.7708,1.3419,12.9116,0.1498,0.1407

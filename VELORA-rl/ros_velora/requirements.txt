@@ -1,0 +1,7 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+pybullet==3.2.7
+gymnasium==1.4.0
+numpy==2.5.4
+PyYAML==6.0.3
+torch==2.15.0+cpu
+stable-baselines3==2.9.2

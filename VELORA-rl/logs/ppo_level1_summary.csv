@@ -1,0 +1,2 @@
+model,episodes,success_rate,collision_rate,timeout_rate,avg_steps,avg_reward,avg_final_distance,avg_total_abs_rotation,avg_max_abs_rotation,avg_abs_speed
+models/level1/ppo_level1_final.zip,100,1.0000,0.0000,0.0000,26.0000,116.7298,0.1011,4.7112,0.4101,0.9815

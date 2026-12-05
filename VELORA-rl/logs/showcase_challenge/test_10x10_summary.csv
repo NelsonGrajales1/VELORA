@@ -1,0 +1,2 @@
+model,episodes,success_rate,collision_rate,timeout_rate,avg_steps,avg_sim_seconds,avg_reward,avg_final_distance,avg_total_abs_rotation,avg_max_abs_rotation,avg_abs_speed
+grid_navigator,20,0.8500,0.0000,0.1500,697.5000,126.8182,211.3192,0.6479,69.1543,0.2735,0.2233

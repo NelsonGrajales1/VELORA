@@ -1,0 +1,2 @@
+model,episodes,success_rate,collision_rate,timeout_rate,avg_steps,avg_sim_seconds,avg_reward,avg_final_distance,avg_total_abs_rotation,avg_max_abs_rotation,avg_abs_speed
+models\escape_5x5\best_model.zip,1,0.0000,1.0000,0.0000,190.0000,34.5455,-4.6778,0.6568,8.4797,0.1549,0.1733
